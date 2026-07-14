@@ -1,7 +1,7 @@
 export const schema = gql`
   type Presence {
     id: BigInt!
-    date: Date!
+    date: DateTime!
     participantId: String!
     participant: Participant
     eventId: BigInt!
@@ -10,24 +10,24 @@ export const schema = gql`
 
   type Query {
     presences: [Presence!] @requireAuth
-    presencesByDate(date: Date!): [Presence!] @skipAuth
+    presencesByDate(date: DateTime!): [Presence!] @requireAuth
     presencesByParticipant(participantId: String!): [Presence!] @requireAuth
   }
 
   input CreatePresenceInput {
-    date: Date!
+    date: DateTime!
     participantId: String!
     eventId: BigInt!
   }
 
   input UpdatePresenceInput {
-    date: Date
+    date: DateTime
     participantId: String
     eventId: BigInt
   }
 
   type Mutation {
-    createPresence(input: CreatePresenceInput!): Presence! @skipAuth
+    createPresence(input: CreatePresenceInput!): Presence! @requireAuth
     updatePresence(id: BigInt!, input: UpdatePresenceInput!): Presence!
       @requireAuth
     deletePresence(id: BigInt!): Presence! @requireAuth

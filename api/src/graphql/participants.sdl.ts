@@ -21,7 +21,7 @@ export const schema = gql`
     acceptPhotos: Boolean!
     acceptCoC: Boolean!
     eventId: BigInt!
-    participationRole: String
+    participationRole: String!
     checkinConfirmed: Boolean
     price: Float
     bandColour: String
@@ -29,15 +29,15 @@ export const schema = gql`
     event: Event!
   }
 
-  input AccommodationInput {
+  type AccommodationInput {
     gender: String!
     accommodation: String!
   }
 
   type Query {
-    participants: [Participant!] @requireAuth
+    participants: [Participant!]! @requireAuth
     participant(id: String!): Participant @skipAuth
-    participantsByAccommodation(input: AccommodationInput!): [Participant!] @skipAuth
+    participantsByAccommodation(input: AccommodationInput!): [Participant!]! @requireAuth
   }
 
   input CreateParticipantInput {
@@ -85,7 +85,7 @@ export const schema = gql`
     acceptPhotos: Boolean
     acceptCoC: Boolean
     eventId: BigInt
-    participationRole: String
+    participationRole: String!
     checkinConfirmed: Boolean
     price: Float
     bandColour: String
@@ -97,6 +97,7 @@ export const schema = gql`
       id: String!
       input: UpdateParticipantInput!
     ): Participant! @requireAuth
+    checkinParticipant(id: String!): Participant! @requireAuth
     deleteParticipant(id: String!): Participant! @requireAuth
   }
 `
