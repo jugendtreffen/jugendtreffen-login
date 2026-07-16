@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function calculateDuration(start: Date, end: Date) {
-  const diffTime = Math.abs(end.getTime() - start.getTime())
+  const diffTime = Math.abs(end.getDate() - start.getDate())
   return Math.ceil(diffTime / (1000 * 60 * 60 * 24))
 }
 
@@ -119,6 +119,7 @@ export function useForceUpdate() {
 }
 
 export function getColor(bandColor: string) {
+  console.log(bandColor)
   return bandColor
     .split("_")
     .slice(0, -1)
