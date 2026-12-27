@@ -4,6 +4,7 @@ import { useAuth } from 'src/auth'
 import GlobalLayout from 'src/layouts/GlobalLayout'
 import NavbarLayout from 'src/layouts/NavbarLayout'
 import VerifySignupPage from "@/pages/VerifySignupPage/VerifySignupPage";
+import PrivacyPolicyPage from 'src/pages/PrivacyPolicyPage/PrivacyPolicyPage'
 
 const Routes = () => {
   return (
@@ -16,6 +17,7 @@ const Routes = () => {
           <Route path="/signup" page={SignupPage} name="signup" />
           <Route path="/register" page={EventRegistrationPage} name="eventRegistration" />
           <Route path={"/register-success/{id}"} page={RegistrationSuccessPage} name={"registrationSuccess"} />
+          <Route path="/datenschutz" page={PrivacyPolicyPage} name="privacyPolicy" />
         </Set>
       </Set>
       <Route notfound page={NotFoundPage} prerender />

@@ -120,7 +120,7 @@ const Footer = () => {
               <span className="hidden h-5 w-px bg-white/30 sm:block" />
 
               <a
-                href="https://jugendtreffen.at/datenschutzerklaerung/"
+                href="/datenschutz"
                 className="text-sm text-white/75 transition-colors hover:text-white"
               >
                 Datenschutz
