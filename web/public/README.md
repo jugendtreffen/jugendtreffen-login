@@ -6,7 +6,7 @@ Use this folder to add static files directly to your app. All included files and
 
 ### Example Use
 
-A file like `favicon.png` will be copied to `/dist/favicon.png`. A folder containing a file such as `static-files/my-logo.jpg` will be copied to `/dist/static-files/my-logo.jpg`. These can be referenced in your code directly without any special handling, e.g.
+A file like `jt-logo.png` will be copied to `/dist/favicon.png`. A folder containing a file such as `static-files/my-logo.jpg` will be copied to `/dist/static-files/my-logo.jpg`. These can be referenced in your code directly without any special handling, e.g.
 
 ```
 <link rel="icon" type="image/png" href="/favicon.png" />

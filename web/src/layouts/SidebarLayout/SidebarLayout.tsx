@@ -110,7 +110,7 @@ const SidebarLayout = ({ children }: SidebarLayoutProps) => {
             <SidebarHeader className="border-b">
               <div className="flex items-center gap-2 px-2 py-1">
                 <img
-                  src="/Jugendtreffen-Logo-2.png"
+                  src="/Jugendtreffen-Logo-white.png"
                   className="h-8 w-auto"
                   alt="Jugendtreffen"
                 />
