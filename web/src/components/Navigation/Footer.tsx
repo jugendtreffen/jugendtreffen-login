@@ -111,7 +111,7 @@ const Footer = () => {
 
             <div className="flex flex-wrap items-center justify-center gap-6">
               <a
-                href="https://jugendtreffen.at/impressum/"
+                href="/impressum"
                 className="text-sm text-white/75 transition-colors hover:text-white"
               >
                 Impressum
