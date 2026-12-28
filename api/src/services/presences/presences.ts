@@ -6,25 +6,36 @@ import type {
 
 import { requireAuth } from 'src/lib/auth'
 import { db } from 'src/lib/db'
+import {logger} from "src/lib/logger";
 
 export const presences: QueryResolvers['presences'] = () => {
   requireAuth({ roles: ['admin'] })
   return db.presence.findMany()
 }
 
-export const presence: QueryResolvers['presence'] = ({ id }) => {
-  requireAuth({ roles: ['admin'] })
-  return db.presence.findUnique({
-    where: { id },
+export const presencesByDate: QueryResolvers['presencesByDate'] = ({ date }) => {
+  console.log("date: ", date)
+  return db.presence.findMany({
+    where: { date },
   })
 }
 
-export const createPresence: MutationResolvers['createPresence'] = ({
+export const presencesByParticipant: QueryResolvers['presencesByParticipant'] = ({ participantId }) => {
+  return db.presence.findMany({
+    where: { participantId },
+  })
+}
+
+export const createPresence: MutationResolvers['createPresence'] = async ({
   input,
 }) => {
-  requireAuth({ roles: ['admin'] })
+  logger.info(`user ${context.currentUser?.email ?? ''} created presence for ${input.participantId} on ${input.date}`)
   return db.presence.create({
-    data: input,
+    data: {
+      participantId: input.participantId,
+      date: input.date,
+      eventId: input.eventId,
+    },
   })
 }
 
@@ -32,15 +43,19 @@ export const updatePresence: MutationResolvers['updatePresence'] = ({
   id,
   input,
 }) => {
-  requireAuth({ roles: ['admin'] })
-  return db.presence.update({
-    data: input,
-    where: { id },
-  })
+  logger.info(`user ${context.currentUser.email} updating presence with id ${id}`)
+  try {
+    return db.presence.update({
+      data: input,
+      where: { id },
+    })
+  } catch (error) {
+    logger.error(error)
+  }
 }
 
 export const deletePresence: MutationResolvers['deletePresence'] = ({ id }) => {
-  requireAuth({ roles: ['admin'] })
+  logger.info(`user ${context.currentUser.email} deleting presence with id ${id}`)
   return db.presence.delete({
     where: { id },
   })

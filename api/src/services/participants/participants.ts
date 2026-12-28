@@ -1,19 +1,12 @@
-import { BandColourEnum } from '@prisma/client'
-import type {
-  MutationResolvers,
-  ParticipantRelationResolvers,
-  QueryResolvers,
-} from 'types/graphql'
+import type {MutationResolvers, ParticipantRelationResolvers, QueryResolvers,} from 'types/graphql'
 
-import { requireAuth } from 'src/lib/auth'
-import { db } from 'src/lib/db'
-import { logger } from 'src/lib/logger'
-import { getAge } from 'src/lib/utils'
-import { event } from 'src/services/events/events'
-import { sendRegistrationConfirmation } from 'src/services/mailer/mailer'
-
-// Teilnehmerdaten (personenbezogen) dürfen nur Admins und das Check-in-Team sehen
-const PARTICIPANT_STAFF_ROLES = ['admin', 'checkin']
+import {db} from 'src/lib/db'
+import {BandColourEnum } from '@prisma/client'
+import {logger} from 'src/lib/logger'
+import {sendRegistrationConfirmation} from 'src/services/mailer/mailer'
+import {event} from "src/services/events/events";
+import {getAge} from "src/lib/utils";
+import {validate} from "@redwoodjs/api";
 
 export const participants: QueryResolvers['participants'] = () => {
   requireAuth({ roles: PARTICIPANT_STAFF_ROLES })
@@ -23,6 +16,18 @@ export const participants: QueryResolvers['participants'] = () => {
 export const participant: QueryResolvers['participant'] = ({ id }) => {
   return db.participant.findUnique({
     where: { id },
+  })
+}
+
+export const participantsByAccommodation: QueryResolvers['participantsByAccommodation'] = ({ input }) => {
+  validate(input.gender, 'gender', {
+    inclusion: ['male', 'female'],
+  })
+  return db.participant.findMany({
+    where: {
+      accommodation: input.accommodation,
+      gender: input.gender,
+    },
   })
 }
 
