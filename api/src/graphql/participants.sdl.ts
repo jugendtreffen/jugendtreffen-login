@@ -9,7 +9,6 @@ export const schema = gql`
     phoneNumber: String!
     phoneCaretakerContact: String
     foundUsBy: String
-    isParent: Boolean!
     country: String!
     city: String!
     postalCode: String!
@@ -23,6 +22,9 @@ export const schema = gql`
     acceptCoC: Boolean!
     eventId: BigInt!
     participationRole: String
+    checkinConfirmed: Boolean
+    price: Float
+    bandColour: String
     createdAt: DateTime!
     event: Event!
   }
@@ -41,7 +43,6 @@ export const schema = gql`
     phoneNumber: String!
     phoneCaretakerContact: String
     foundUsBy: String
-    isParent: Boolean!
     country: String!
     city: String!
     postalCode: String!
@@ -54,7 +55,7 @@ export const schema = gql`
     acceptPhotos: Boolean!
     acceptCoC: Boolean!
     eventId: BigInt!
-    participationRole: String
+    participationRole: String!
   }
 
   input UpdateParticipantInput {
@@ -66,7 +67,6 @@ export const schema = gql`
     phoneNumber: String
     phoneCaretakerContact: String
     foundUsBy: String
-    isParent: Boolean
     country: String
     city: String
     postalCode: String
@@ -80,6 +80,9 @@ export const schema = gql`
     acceptCoC: Boolean
     eventId: BigInt
     participationRole: String
+    checkinConfirmed: Boolean
+    price: Float
+    bandColour: String
   }
 
   type Mutation {

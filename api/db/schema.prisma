@@ -9,6 +9,32 @@ datasource db {
   directUrl = env("SUPABASE_SESSION_POOLER_URL")
 }
 
+enum UserRoleEnum {
+  admin
+  checkin
+  quartier_boys
+  quartier_girls
+  none
+}
+
+enum BandColourEnum {
+  red_mitarbeiter
+  white_team
+  yellow_tagesgaeste
+  blue_ue18
+  dark_green_ue16
+  lime_ue14
+}
+
+model UserRole {
+  id    String   @id @default(uuid()) @db.Uuid
+  role  UserRoleEnum
+  userId String   @db.Uuid @unique
+
+  @@unique([userId, role]) // user can only have one role
+  @@map("user_roles")
+}
+
 model Participant {
   id                    String   @id @default(uuid()) @db.Uuid
   name                  String
@@ -19,7 +45,6 @@ model Participant {
   phoneNumber           String
   phoneCaretakerContact String?
   foundUsBy             String?
-  isParent              Boolean  @default(false)
   country               String
   city                  String
   postalCode            String
@@ -33,8 +58,11 @@ model Participant {
   acceptCoC             Boolean
   eventId               BigInt   @db.BigInt
   participationRole     String?
+  price                 Float?
+  bandColour            BandColourEnum?
+  checkinConfirmed      Boolean  @default(false)
   createdAt             DateTime @default(now())
-  event                 Event    @relation(fields: [eventId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  event                 Event    @relation(fields: [eventId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@map("participants")
 }
@@ -58,7 +86,7 @@ model Presence {
   status  String
   userId  String   @db.Uuid
   eventId BigInt   @db.BigInt
-  event   Event    @relation(fields: [eventId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  event   Event    @relation(fields: [eventId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@index([userId])
   @@map("presences")
