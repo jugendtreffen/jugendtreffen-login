@@ -3,7 +3,12 @@ import { Route, Router, Set } from '@redwoodjs/router'
 import { useAuth } from 'src/auth'
 import GlobalLayout from 'src/layouts/GlobalLayout'
 import NavbarLayout from 'src/layouts/NavbarLayout'
-import VerifySignupPage from "@/pages/VerifySignupPage/VerifySignupPage";
+import ImprintPage from 'src/pages/ImprintPage/ImprintPage'
+import PasswordResetPage from 'src/pages/PasswordResetPage/PasswordResetPage'
+import PasswordResetRequestPage from 'src/pages/PasswordResetRequestPage/PasswordResetRequestPage'
+import PrivacyPolicyPage from 'src/pages/PrivacyPolicyPage/PrivacyPolicyPage'
+import TestimonySubmissionPage from 'src/pages/TestimonySubmissionPage/TestimonySubmissionPage'
+import VerifySignupPage from 'src/pages/VerifySignupPage/VerifySignupPage'
 
 const Routes = () => {
   return (
@@ -13,9 +18,14 @@ const Routes = () => {
         <Route path="/verify" page={VerifySignupPage} name="confirmSignup" />
         <Set wrap={NavbarLayout}>
           <Route path="/login" page={LoginPage} name="login" />
+          <Route path="/passwort-vergessen" page={PasswordResetRequestPage} name="passwordResetRequest" />
+          <Route path="/passwort-zuruecksetzen" page={PasswordResetPage} name="passwordReset" />
           <Route path="/signup" page={SignupPage} name="signup" />
           <Route path="/register" page={EventRegistrationPage} name="eventRegistration" />
-          <Route path={"/register-success/{id}"} page={RegistrationSuccessPage} name={"registrationSuccess"} />
+          <Route path={'/register-success/{id}'} page={RegistrationSuccessPage} name={'registrationSuccess'} />
+          <Route path="/impressum" page={ImprintPage} name="imprint" />
+          <Route path="/datenschutz" page={PrivacyPolicyPage} name="privacyPolicy" />
+          <Route path="/zeugnis-einreichen" page={TestimonySubmissionPage} name="testimonySubmission" />
         </Set>
       </Set>
       <Route notfound page={NotFoundPage} prerender />
