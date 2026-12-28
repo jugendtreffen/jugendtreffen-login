@@ -4,10 +4,12 @@ import type {
   QueryResolvers,
 } from 'types/graphql'
 
+import { requireAuth } from 'src/lib/auth'
 import { db } from 'src/lib/db'
 import {logger} from "src/lib/logger";
 
 export const presences: QueryResolvers['presences'] = () => {
+  requireAuth({ roles: ['admin'] })
   return db.presence.findMany()
 }
 
