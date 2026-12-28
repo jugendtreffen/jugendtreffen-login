@@ -103,7 +103,7 @@ const LandingPageView = () => {
       </section>
 
       <section
-        id="Infos"
+        id="event"
         style={{contentVisibility: 'auto', containIntrinsicSize: '0 400px'}}
         className="flex flex-col p-6 md:px-12 mx-auto lg:py-0 h-full w-full my-12 gap-2"
       >
@@ -261,7 +261,10 @@ const LandingPageView = () => {
         </Accordion>
       </section>
 
-      <section className="flex flex-col p-6 md:px-12 mx-auto lg:py-0 h-full w-full my-12 gap-2">
+      <section
+        id="unterstuetzen"
+        className="flex flex-col p-6 md:px-12 mx-auto lg:py-0 h-full w-full my-12 gap-2"
+      >
         <div className="grid gap-6 lg:grid-cols-3">
 
           <div className="flex flex-col justify-center py-4">
@@ -312,9 +315,14 @@ const LandingPageView = () => {
             </CardContent>
 
             <CardFooter>
-              <Button className="rounded-full bg-primary px-5 text-xs uppercase tracking-wider text-primary-foreground hover:bg-primary/90">
-                <Mail size={14} />
-                Zur Mitarbeit melden
+              <Button
+                asChild
+                className="rounded-full bg-primary px-5 text-xs uppercase tracking-wider text-primary-foreground hover:bg-primary/90"
+              >
+                <a href="mailto:info@jugendtreffen.at?subject=Ich möchte beim Jugendtreffen mitarbeiten">
+                  <Mail size={14} />
+                  Zur Mitarbeit melden
+                </a>
               </Button>
             </CardFooter>
           </Card>
@@ -373,7 +381,7 @@ const LandingPageView = () => {
       </section>
 
       <section
-        id="Socials"
+        id="einblicke"
         style={{contentVisibility: 'auto', containIntrinsicSize: '0 400px'}}
         className="flex flex-col p-6 md:px-12 mx-auto lg:py-0 h-full w-full my-12 gap-2"
       >
@@ -469,6 +477,44 @@ const LandingPageView = () => {
               </CardDescription>
             </Card>
           ))}
+        </div>
+      </section>
+
+      <section
+        id="zeugnisse"
+        className="my-12 w-full bg-accent px-6 py-16 text-accent-foreground md:px-12 md:py-24"
+      >
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent-foreground/75">
+              Deine Geschichte zählt
+            </p>
+            <h2 className="max-w-2xl font-serif text-4xl leading-tight tracking-tight text-accent-foreground md:text-6xl">
+              Was klingt in dir nach?
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-accent-foreground/85 md:text-lg">
+              Ein Gedanke, eine Begegnung oder ein Moment, der dich beim
+              Jugendtreffen bewegt hat: Erzähl uns davon. Deine Erfahrung hilft
+              uns, das Treffen weiterzuentwickeln.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-accent-foreground/20 bg-accent-foreground/10 p-6 md:p-8">
+            <p className="font-serif text-2xl leading-snug text-accent-foreground">
+              „Manchmal wird aus einer geteilten Erfahrung neue Hoffnung.“
+            </p>
+            <p className="mt-4 text-sm leading-6 text-accent-foreground/75">
+              Dein Bericht geht direkt an das Organisationsteam und wird nicht
+              veröffentlicht. Du kannst ihn auch anonym senden.
+            </p>
+            <Button
+              onClick={() => navigate('/zeugnis-einreichen')}
+              className="mt-7 rounded-full bg-accent-foreground px-6 text-accent hover:bg-accent-foreground/90"
+            >
+              Erfahrung teilen
+              <ArrowRight />
+            </Button>
+          </div>
         </div>
       </section>
     </>
