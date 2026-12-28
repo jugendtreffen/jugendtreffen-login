@@ -10,7 +10,7 @@ import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
 import {Button} from "@/components/ui/button";
 
 const VerifySignupPage = (props) => {
-  const {token_hash, email, next} = props
+  const {token_hash, email, next, type} = props
   const {client, isAuthenticated} = useAuth()
   const [confirmationStatus, setConfirmationStatus] = useState('pending')
   const [errorMessage, setErrorMessage] = useState(
@@ -25,7 +25,7 @@ const VerifySignupPage = (props) => {
       }
       const {error} = await client.auth.verifyOtp({
         token_hash: token,
-        type: 'email',
+        type: type === 'recovery' ? 'recovery' : 'email',
       })
 
       if (error) {

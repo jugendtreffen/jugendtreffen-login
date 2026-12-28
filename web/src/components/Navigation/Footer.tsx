@@ -48,7 +48,7 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="#zeugnisse" className="transition-colors hover:text-white">
+                <a href="/#zeugnisse" className="transition-colors hover:text-white">
                   Zeugnisse
                 </a>
               </li>

@@ -12,7 +12,7 @@ const Navigation = () => {
   const links = [
     { label: 'Das Event', href: '#event' },
     { label: 'Einblicke', href: '#einblicke' },
-    { label: 'Zeugnisse', href: '#zeugnisse' },
+    { label: 'Zeugnisse', href: '/#zeugnisse' },
     { label: 'Unterstützen', href: '#unterstuetzen' },
   ]
 
