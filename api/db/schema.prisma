@@ -26,6 +26,14 @@ enum BandColourEnum {
   lime_ue14
 }
 
+enum PresenceStatusEnum {
+  present
+  absent
+  sleeps_elsewhere
+  gone_home
+  unknown
+}
+
 model UserRole {
   id     String       @id @default(uuid()) @db.Uuid
   role   UserRoleEnum
@@ -51,8 +59,8 @@ model Participant {
   address               String
   travelMethod          String?
   accommodation         String
-  startDate             DateTime        @db.Date
-  endDate               DateTime        @db.Date
+  startDate             DateTime?        @db.Date // Legacy field, not used anymore, but kept for historical data
+  endDate               DateTime?        @db.Date // Legacy field, not used anymore, but kept for historical data
   foodChoice            String
   acceptPhotos          Boolean
   acceptCoC             Boolean
@@ -88,6 +96,9 @@ model Presence {
   participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   eventId       BigInt      @db.BigInt
   event         Event       @relation(fields: [eventId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  status        PresenceStatusEnum
+  updatedAt     DateTime    @default(now()) @updatedAt
+  updatedBy     String      @db.Uuid
 
   @@unique([participantId, date])
   @@map("presences")
