@@ -1,8 +1,8 @@
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-primary text-white">
-      <div className="mx-auto max-w-[1440px] px-6 py-16 md:px-10 lg:px-16 lg:py-6">
+    <footer className="z-0 w-full bg-primary text-white">
+      <div className="mx-auto max-w-360 px-6 py-16 md:px-10 lg:px-16 lg:py-6">
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
 

@@ -53,7 +53,7 @@ function ScrollLetter({
   })
 
   return (
-    <span className="inline-block shrink-0 overflow-hidden align-bottom py-[0.12em] px-[0.05em]">
+    <span className="inline-block shrink-0 overflow-hidden pointer-events-none align-bottom py-[0.12em] px-[0.05em]">
       <motion.span className="inline-block" style={{ y }}>
         {character === ' ' ? '\u00A0' : character}
       </motion.span>

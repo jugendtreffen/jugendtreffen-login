@@ -13,9 +13,9 @@ export const InfoSection = () => {
 
   return (
     <section
-      id="event"
+      id="infos"
       style={{contentVisibility: 'auto', containIntrinsicSize: '0 400px'}}
-      className="flex flex-col p-6 md:px-12 mx-auto lg:py-0 h-full w-full my-12 gap-2"
+      className="z-5 flex flex-col bg-background p-6 md:px-12 mx-auto h-full w-full py-12 gap-2"
     >
       <Accordion multiple className="w-full divide-y">
 
