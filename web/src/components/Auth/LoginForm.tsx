@@ -56,7 +56,7 @@ export function LoginForm({className, onSubmit, ...props}: React.ComponentProps<
                 />
                 <div className="flex justify-end mt-1">
                   <Link
-                    to="#"
+                    to={routes.passwordResetRequest()}
                     className=" inline-block text-sm underline-offset-4 hover:underline"
                   >
                     Passwort vergessen?

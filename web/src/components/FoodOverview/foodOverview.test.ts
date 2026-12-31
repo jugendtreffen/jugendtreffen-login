@@ -5,7 +5,7 @@ import {
   buildIntoleranceDays,
   downloadFoodOverviewExcel,
   getDays,
-} from './foodOverview'
+} from './foodOverviewUtils'
 
 jest.mock('write-excel-file/browser', () => {
   const toFile = jest.fn().mockResolvedValue(undefined)

@@ -29,7 +29,7 @@ import {
   FoodParticipant,
   IntoleranceParticipant,
   MEALS,
-} from './foodOverview'
+} from './foodOverviewUtils'
 
 // Die shadcn-Tabelle setzt ihre Klassen mit "dark:"-Prefix, daher auch hier "dark:"
 const numberColumn = 'dark:text-right tabular-nums'

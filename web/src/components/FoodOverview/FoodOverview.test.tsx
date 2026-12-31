@@ -7,11 +7,11 @@ import {
 } from '@redwoodjs/testing/web'
 
 import { AlertProvider } from '@/hooks/AlertHook'
-import FoodOverview from './FoodOverview'
-import { downloadFoodOverviewExcel } from './foodOverview'
+import FoodOverview from './foodOverviewUtils'
+import { downloadFoodOverviewExcel } from './foodOverviewUtils'
 
-jest.mock('./foodOverview', () => ({
-  ...jest.requireActual('./foodOverview'),
+jest.mock('./foodOverviewUtils', () => ({
+  ...jest.requireActual('./foodOverviewUtils'),
   downloadFoodOverviewExcel: jest.fn().mockResolvedValue(undefined),
 }))
 

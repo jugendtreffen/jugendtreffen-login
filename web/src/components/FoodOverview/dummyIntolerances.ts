@@ -1,4 +1,4 @@
-import type { IntoleranceParticipant } from './foodOverview'
+import type { IntoleranceParticipant } from './foodOverviewUtils'
 
 // TODO: Beispieldaten – ersetzen, sobald Datenbank und API Unverträglichkeiten liefern
 // (z.B. ein Feld "intolerances" in der DashboardParticipantsQuery)

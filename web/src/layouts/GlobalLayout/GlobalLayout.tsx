@@ -7,7 +7,7 @@ type GlobalLayoutProps = {
 
 const GlobalLayout = ({ children }: GlobalLayoutProps) => {
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-background">
+    <div className="min-h-screen flex flex-col justify-between bg-secondary">
       <AlertProvider>
         <CurrentEventProvider>{children}</CurrentEventProvider>
       </AlertProvider>

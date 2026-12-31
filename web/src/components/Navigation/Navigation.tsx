@@ -1,6 +1,6 @@
-import { ArrowRight, Menu, X } from 'lucide-react'
-import { Link, navigate, routes } from '@redwoodjs/router'
 
+import { Menu, X } from 'lucide-react'
+import { routes, navigate } from '@redwoodjs/router'
 import { useState } from 'react'
 
 import { useAuth } from 'src/auth'
@@ -10,63 +10,122 @@ const Navigation = () => {
   const { loading, isAuthenticated, logOut } = useAuth()
   const [open, setOpen] = useState(false)
 
-  function handleNavToggle() {
-    open ? setOpen(false) : setOpen(true)
-  }
+  const links = [
+    { label: 'Infos', href: '/#infos' },
+    { label: 'Zeugnisse', href: '/#zeugnisse' },
+    { label: 'Unterstützen', href: "/#unterstuetzen" },
+    { label: 'Livestreams', href: routes.livestreams() },
+    { label: 'Fotos', href: routes.fotos() },
+  ]
+
+  const closeMenu = () => setOpen(false)
 
   return (
-    <nav className="bg-black bg-opacity-50 backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between mx-auto p-2 md:p-4">
-        <Link to={routes.home()}>
-          <img
-            src="/Jugendtreffen-Logo-2.png"
-            className="h-8"
-            alt="Jugendtreffen"
-          />
-        </Link>
-        <div className="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-          {isAuthenticated ? (
+    <nav className="relative w-full px-4 py-3 md:px-8 md:py-4">
+      <div className="relative mt-4 mx-auto flex max-w-7xl items-center justify-between">
+        {/* Desktop navigation */}
+        <div className="absolute left-1/2 hidden -translate-x-1/2 md:block">
+          <div
+            className="flex items-center rounded-full bg-background px-2 py-1"
+          >
+            <a
+              href={"/#event"}
+              className="rounded-full bg-primary p-2 mr-1"
+            >
+              <img
+                src="/Jugendtreffen-Logo-white.png"
+                alt=""
+                className="h-5 w-auto object-contain"
+              />
+            </a>
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="rounded-full px-3 py-1.5 font-medium text-primary transition-colors hover:bg-muted hover:text-accent lg:px-4"
+              >
+                {link.label}
+              </a>
+            ))}
+            <Button
+              variant="default"
+              onClick={() => navigate(routes.eventRegistration())}
+            >
+              Anmelden
+            </Button>
+          </div>
+        </div>
+
+        {/* Right side */}
+        <div className="relative z-50 flex items-center gap-3">
+          {isAuthenticated && (
             <button
-              className="primary me-2"
               onClick={() => logOut()}
               disabled={loading}
+              className="hidden text-xs text-white/80 transition-colors hover:text-white md:block"
             >
               Abmelden
             </button>
-          ) : (
-            <div className="flex space-x-2 me-2">
-              <Button onClick={() => navigate(routes.login())}>
-                Admin Login
-                <ArrowRight />
-              </Button>
-            </div>
           )}
+
+          {/* Mobile menu toggle */}
           <button
-            onClick={handleNavToggle}
-            className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded-lg md:hidden focus:outline-none text-white"
-            aria-controls="navbar-cta"
-            aria-expanded="false"
+            onClick={() => setOpen(!open)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/25 text-white backdrop-blur-md transition-colors hover:bg-white/15 md:hidden"
+            aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
-            <span className="sr-only">Open main menu</span>
-            {open ? <X /> : <Menu />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-        <div
-          className={`items-center justify-between w-full md:flex md:w-auto md:order-1 ${
-            open ? '' : 'hidden'
-          }`}
-          id="navbar-cta"
-        >
-          <ul className="flex flex-col font-medium p-4 md:p-0 mt-4 border border-zinc-200 rounded-lg bg-b md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0">
-            {/*<li>*/}
-            {/*  <Link*/}
-            {/*    className="block py-2 px-3 text-white bg-blue-700 rounded md:bg-transparent md:text-blue-700 md:p-0"*/}
-            {/*    to={routes.signup()}*/}
-            {/*  >*/}
-            {/*    Sign Up*/}
-            {/*  </Link>*/}
-            {/*</li>*/}
-          </ul>
+      </div>
+
+      {/* Mobile navigation */}
+      <div
+        id="mobile-navigation"
+        className={`absolute left-4 right-4 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-white/20 bg-black/90 shadow-2xl backdrop-blur-xl transition-all duration-300 md:hidden ${
+          open
+            ? 'visible translate-y-0 opacity-100'
+            : 'invisible -translate-y-2 opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="flex flex-col p-3">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={closeMenu}
+              className="rounded-xl px-4 py-3 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              {link.label}
+            </a>
+          ))}
+
+          {isAuthenticated && (
+            <button
+              onClick={() => {
+                closeMenu()
+                logOut()
+              }}
+              disabled={loading}
+              className="mt-2 border-t border-white/15 px-4 py-3 text-left text-sm text-white/60 hover:text-white"
+            >
+              Abmelden
+            </button>
+          )}
+
+          {!isAuthenticated && (
+            <button
+              onClick={() => {
+                closeMenu()
+                navigate(routes.login())
+              }}
+              className="mt-2 border-t border-white/15 px-4 py-3 text-left text-sm text-white/60 hover:text-white"
+            >
+              Admin Login
+            </button>
+          )}
         </div>
       </div>
     </nav>
