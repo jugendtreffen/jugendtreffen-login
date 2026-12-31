@@ -1,6 +1,6 @@
 import {useEffect, useRef} from 'react'
 
-import {navigate, routes} from '@redwoodjs/router'
+import {navigate} from '@redwoodjs/router'
 import {Metadata} from '@redwoodjs/web'
 import {
   Card,
@@ -8,15 +8,12 @@ import {
   CardDescription, CardEyebrow, CardFooter,
   CardHeader, CardTitle,
 } from '@/components/ui/card'
-import {RollingText} from '@/components/animate-ui/primitives/texts/rolling'
 import {Button} from '@/components/ui/button'
-import {Skeleton} from '@/components/ui/skeleton'
 import {useCurrentEvent} from '@/hooks/CurrenteventHook'
-import {formatDayMonth, formatYear} from '@/lib/utils'
 import {useAlert} from '@/hooks/AlertHook'
-import AlertCenter from '@/components/ui/Alert/AlertCenter'
 import {ArrowRight, Copy, Flame, Heart, Mail} from "lucide-react";
 import {InfoSection} from "@/components/LandingpageSections/InfoSection";
+import { HeroSection } from '@/components/LandingpageSections/HeroSection'
 
 const LandingPageView = () => {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -60,42 +57,8 @@ const LandingPageView = () => {
   return (
     <>
       <Metadata title="Home" description="Home page"/>
-      <div className="fixed right-4 top-4 z-50 w-[min(24rem,calc(100vw-2rem))]">
-        <AlertCenter/>
-      </div>
 
-      <section id="hero section">
-        <div
-          className="absolute w-screen h-screen inset-0 flex flex-col gap-2 items-center justify-center text-center bg-transparent z-10">
-          <RollingText
-            className="text-4xl md:text-7xl font-bold text-primary"
-            text="Jugendtreffen"
-          ></RollingText>
-          {loading ? (
-            <Skeleton className={'w-md max-w-2xl h-8 py-1'}/>
-          ) : (
-            <h2 className={'md:text-2xl'}>
-              {formatDayMonth(currentEvent?.startDate)} bis{' '}
-              {formatDayMonth(currentEvent?.endDate)}{' '}
-              {formatYear(currentEvent?.endDate)} in Kremsmünster
-            </h2>
-          )}
-          <Button onClick={() => navigate(routes.eventRegistration())}>
-            Teilnehmen
-            <ArrowRight/>
-          </Button>
-        </div>
-        <video
-          ref={videoRef}
-          src="/aftermovie2025.webm"
-          preload="metadata"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="top-0 left-0 w-screen min-h-screen min-w-[177.78vh]"
-        />
-      </section>
+      <HeroSection image={'/Peoplecross.jpg'} />
 
       <InfoSection/>
 

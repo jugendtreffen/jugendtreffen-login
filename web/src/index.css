@@ -130,11 +130,12 @@
 
   html {
     scroll-behavior: smooth;
+    overscroll-behavior: none;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--font-sans), sans-serif;
+    font-family: Georgia, var(--font-sans), sans-serif;
   }
 
   h1,

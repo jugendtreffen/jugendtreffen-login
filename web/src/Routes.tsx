@@ -14,7 +14,7 @@ const Routes = () => {
   return (
     <Router useAuth={useAuth}>
       <Set wrap={GlobalLayout}>
-        <Route path="/" page={HomePage} name="home" />
+        <Route path="/" page={HomePage} name="home" prerender />
         <Route path="/verify" page={VerifySignupPage} name="confirmSignup" />
         <Set wrap={NavbarLayout}>
           <Route path="/login" page={LoginPage} name="login" />
@@ -23,8 +23,8 @@ const Routes = () => {
           <Route path="/signup" page={SignupPage} name="signup" />
           <Route path="/register" page={EventRegistrationPage} name="eventRegistration" />
           <Route path={'/register-success/{id}'} page={RegistrationSuccessPage} name={'registrationSuccess'} />
-          <Route path="/impressum" page={ImprintPage} name="imprint" />
-          <Route path="/datenschutz" page={PrivacyPolicyPage} name="privacyPolicy" />
+          <Route path="/impressum" page={ImprintPage} name="imprint" prerender />
+          <Route path="/datenschutz" page={PrivacyPolicyPage} name="privacyPolicy" prerender />
           <Route path="/zeugnis-einreichen" page={TestimonySubmissionPage} name="testimonySubmission" />
         </Set>
       </Set>
