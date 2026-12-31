@@ -23,9 +23,11 @@ const Routes = () => {
           <Route path="/signup" page={SignupPage} name="signup" />
           <Route path="/register" page={EventRegistrationPage} name="eventRegistration" />
           <Route path={'/register-success/{id}'} page={RegistrationSuccessPage} name={'registrationSuccess'} />
+          <Route path="/zeugnis-einreichen" page={TestimonySubmissionPage} name="testimonySubmission" />
+          <Route path="/livestreams" page={LivestreamPage} name="livestreams" />
+          <Route path="/fotos" page={FotoPage} name="fotos" />
           <Route path="/impressum" page={ImprintPage} name="imprint" prerender />
           <Route path="/datenschutz" page={PrivacyPolicyPage} name="privacyPolicy" prerender />
-          <Route path="/zeugnis-einreichen" page={TestimonySubmissionPage} name="testimonySubmission" />
         </Set>
       </Set>
       <Route notfound page={NotFoundPage} prerender />

@@ -1,58 +1,63 @@
 
 import { Menu, X } from 'lucide-react'
-import { Link, routes, navigate } from '@redwoodjs/router'
+import { routes, navigate } from '@redwoodjs/router'
 import { useState } from 'react'
 
 import { useAuth } from 'src/auth'
+import { Button } from '@/components/ui/button'
 
 const Navigation = () => {
   const { loading, isAuthenticated, logOut } = useAuth()
   const [open, setOpen] = useState(false)
 
   const links = [
-    { label: 'Das Event', href: '#event' },
-    { label: 'Einblicke', href: '#einblicke' },
+    { label: 'Infos', href: '/#infos' },
     { label: 'Zeugnisse', href: '/#zeugnisse' },
-    { label: 'Unterstützen', href: '#unterstuetzen' },
+    { label: 'Unterstützen', href: "/#unterstuetzen" },
+    { label: 'Livestreams', href: routes.livestreams() },
+    { label: 'Fotos', href: routes.fotos() },
   ]
 
   const closeMenu = () => setOpen(false)
 
   return (
     <nav className="relative w-full px-4 py-3 md:px-8 md:py-4">
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between">
-
-        {/* Logo */}
-        <Link
-          to={routes.home()}
-          onClick={closeMenu}
-          className="relative z-50 shrink-0"
-        >
-          <img
-            src="/jt-logo.png"
-            alt="Jugendtreffen"
-            className="h-9 w-auto object-contain brightness-0 invert md:h-11"
-          />
-        </Link>
-
+      <div className="relative mt-4 mx-auto flex max-w-7xl items-center justify-between">
         {/* Desktop navigation */}
         <div className="absolute left-1/2 hidden -translate-x-1/2 md:block">
-          <div className="flex items-center rounded-full border border-white/40 bg-black/25 px-2 py-1 backdrop-blur-md">
+          <div
+            className="flex items-center rounded-full bg-background px-2 py-1"
+          >
+            <a
+              href={"/#event"}
+              className="rounded-full bg-primary p-2 mr-1"
+            >
+              <img
+                src="/Jugendtreffen-Logo-white.png"
+                alt=""
+                className="h-5 w-auto object-contain"
+              />
+            </a>
             {links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="rounded-full px-3 py-1.5 text-[11px] font-medium text-white/85 transition-colors hover:bg-white/15 hover:text-white lg:px-4"
+                className="rounded-full px-3 py-1.5 font-medium text-primary transition-colors hover:bg-muted hover:text-accent lg:px-4"
               >
                 {link.label}
               </a>
             ))}
+            <Button
+              variant="default"
+              onClick={() => navigate(routes.eventRegistration())}
+            >
+              Anmelden
+            </Button>
           </div>
         </div>
 
         {/* Right side */}
         <div className="relative z-50 flex items-center gap-3">
-
           {isAuthenticated && (
             <button
               onClick={() => logOut()}

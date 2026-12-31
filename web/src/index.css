@@ -130,7 +130,7 @@
 
   html {
     scroll-behavior: smooth;
-    overscroll-behavior: none;
+    overscroll-behavior-y: none;
   }
 
   body {
